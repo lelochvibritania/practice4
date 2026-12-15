@@ -1,6 +1,6 @@
 """Модуль с главным меню для работы с массивами."""
 
-from array_io import input_size, create_array, create_array_manual
+from array_io import input_size, create_array, create_array_manual, print_array
 
 
 def input_choice():
@@ -68,7 +68,10 @@ def main_menu():
                     array = new_array
 
         elif choice == 3:
-            print('Пока не реализовано :(')
+            if array is None:
+                print('Ошибка: сначала создайте массив!')
+            else:
+                print_array(array)
 
         elif choice == 4:
             print('Пока не реализовано :(')

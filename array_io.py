@@ -53,3 +53,12 @@ def create_array_manual(height, width):
     print("Отлично, массив готов!")
 
     return array
+
+
+def print_array(array):
+    """Функция вывода массива на экран"""
+    print('--- СОЗДАННЫЙ МАССИВ ---')
+    for row in array:
+        for number in row:
+            print(number, end=' ')
+        print()
