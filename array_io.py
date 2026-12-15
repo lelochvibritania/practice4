@@ -33,3 +33,26 @@ def create_array(height, width):
         array.append(row)
 
     return array
+
+
+def create_array_manual(height, width):
+    """Функция ручного заполнения массива"""
+    array = []
+    for i in range(height):
+        row = []
+        for j in range(width):
+            while True:
+                try:
+                    number = int(input(f'Элемент [{i + 1}][{j + 1}]: '))
+                    row.append(number)
+                    break
+                except ValueError:
+                    print('Ошибка: введите целое число.')
+        array.append(row)
+
+    print("Отлично, массив готов!")
+
+    return array
+
+
+create_array_manual(3, 4)
