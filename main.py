@@ -35,6 +35,27 @@ def create_array_menu(height, width):
             print('Ошибка: выберите пункт от 1 до 3.')
 
 
+def array_functions_menu(array):
+    """Подменю выполнения функций"""
+    while True:
+        print('--- ВЫПОЛНЕНИЕ ФУНКЦИЙ ---')
+        print('1. Функция А')
+        print('2. Функция Б')
+        print('3. Функция В')
+        print('4. Функция Г')
+        print('5. Функция Д')
+        print('6. Назад')
+
+        choice = input('Введите номер пункта: ')
+
+        if choice == '6':
+            break
+        elif choice in ('1', '2', '3', '4', '5'):
+            print('Пока не реализовано :(')
+        else:
+            print('Ошибка: выберите пункт от 1 до 6.')
+
+
 def main_menu():
     """Функция главного меню"""
     array_height = None
@@ -74,7 +95,10 @@ def main_menu():
                 print_array(array)
 
         elif choice == 4:
-            print('Пока не реализовано :(')
+            if array is None:
+                print('Ошибка: сначала создайте массив!')
+            else:
+                array_functions_menu(array)
 
 
 main_menu()
