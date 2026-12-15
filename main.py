@@ -1,6 +1,19 @@
 """Модуль с главным меню для работы с массивами."""
 
-from array_io import input_size, create_array, create_array_manual, print_array
+from array_io import (
+    input_size,
+    create_array,
+    create_array_manual,
+    print_array
+)
+
+from functions import (
+    function_14,
+    function_16,
+    function_30,
+    function_31,
+    function_32
+)
 
 
 def input_choice():
@@ -27,31 +40,74 @@ def create_array_menu(height, width):
 
         if choice == '1':
             return create_array(height, width)
-        elif choice == '2':
+        if choice == '2':
             return create_array_manual(height, width)
-        elif choice == '3':
+        if choice == '3':
             return None
-        else:
-            print('Ошибка: выберите пункт от 1 до 3.')
+
+        print('Ошибка: выберите пункт от 1 до 3.')
+
+
+def prepare_array(height, width, array):
+    """Проверка размеров и создание массива"""
+    if height is None or width is None:
+        print('Сначала введите размеры массива!')
+        return array
+
+    new_array = create_array_menu(height, width)
+
+    if new_array is not None:
+        return new_array
+
+    return array
+
+
+def show_function_result(result):
+    """Вывод результата обработки массива"""
+    if result is None:
+        print('Ошибка: все элементы равны нулю!')
+    elif not result or not result[0]:
+        print('Полученный массив пуст.')
+    else:
+        print_array(result)
+
+
+def show_row_numbers(array):
+    """Вывод номеров строк, содержащих число 10"""
+    result = function_16(array)
+
+    if result:
+        print('Номера строк:', *result)
+    else:
+        print('Строки с числом 10 отсутствуют.')
 
 
 def array_functions_menu(array):
     """Подменю выполнения функций"""
     while True:
         print('--- ВЫПОЛНЕНИЕ ФУНКЦИЙ ---')
-        print('1. Функция А')
-        print('2. Функция Б')
-        print('3. Функция В')
-        print('4. Функция Г')
-        print('5. Функция Д')
+        print('1. Деление на максимальный по модулю элемент')
+        print('2. Поиск строк, содержащих число 10')
+        print('3. Отражение относительно побочной диагонали')
+        print('4. Сумма положительных элементов строк без нулей')
+        print('5. Удаление строки и столбца минимального элемента')
         print('6. Назад')
 
         choice = input('Введите номер пункта: ')
 
         if choice == '6':
             break
-        elif choice in ('1', '2', '3', '4', '5'):
-            print('Пока не реализовано :(')
+
+        if choice == '1':
+            show_function_result(function_14(array))
+        elif choice == '2':
+            show_row_numbers(array)
+        elif choice == '3':
+            print_array(function_30(array))
+        elif choice == '4':
+            print('Сумма элементов:', function_31(array))
+        elif choice == '5':
+            show_function_result(function_32(array))
         else:
             print('Ошибка: выберите пункт от 1 до 6.')
 
@@ -73,20 +129,16 @@ def main_menu():
         choice = input_choice()
 
         if choice == 5:
+            print('Программа завершена.')
             break
 
-        elif choice == 1:
+        if choice == 1:
             array_height, array_width = input_size()
 
         elif choice == 2:
-            if array_height is None or array_width is None:
-                print('Сначала введите размеры массива!')
-            else:
-                new_array = create_array_menu(
-                    array_height, array_width
-                )
-                if new_array is not None:
-                    array = new_array
+            array = prepare_array(
+                array_height, array_width, array
+            )
 
         elif choice == 3:
             if array is None:
@@ -101,4 +153,5 @@ def main_menu():
                 array_functions_menu(array)
 
 
-main_menu()
+if __name__ == '__main__':
+    main_menu()
